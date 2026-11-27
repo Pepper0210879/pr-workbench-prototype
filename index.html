@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公关智能工作台 · 产品原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#15233c;font:15px/1.65 system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #dce3ef;background:white;color:#1d3154;padding:9px 16px;border-radius:9px}button:hover{background:#edf2ff}button:focus-visible{outline:2px solid #325cf0;outline-offset:2px}.primary{background:#3156e8;color:white;border-color:#3156e8}.primary:hover{background:#2343c7}.shell{display:grid;grid-template-columns:216px 1fr;min-height:100vh}aside{background:#101c34;color:white;padding:27px 18px}.brand{font-size:20px;font-weight:750;margin:0 0 34px 8px}.brand span{color:#9eb0ff}nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#b9c7e0;margin:5px 0}.active,nav button:hover{background:#273b68;color:white}header{display:flex;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid #e2e8f2;padding:14px 32px}main{max-width:1200px;margin:auto;padding:35px 32px 60px}.hero{background:linear-gradient(115deg,#e6ecff,#f8fbff 75%);border:1px solid #dce5fb;border-radius:20px;padding:32px}.hero h1{font-size:36px;margin:4px 0}.muted,small{color:#53647f}.tag{display:inline-block;background:#e9efff;color:#2949a6;padding:2px 9px;border-radius:6px;margin-right:5px;font-size:13px}.grid,.split{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr 1.5fr}.card{background:white;border:1px solid #e0e7f2;border-radius:14px;padding:19px;margin:0 0 14px}.card h3{margin:8px 0}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}textarea,input:not([type=file]),select{width:100%;border:1px solid #d5deec;border-radius:8px;padding:10px;background:white;color:inherit}textarea{min-height:95px;resize:vertical}label{display:block;margin:10px 0}.hero form{background:white;padding:15px;border-radius:13px;margin-top:22px}.hero textarea{border:0}.section{margin-top:25px}dialog{border:1px solid #dce3ef;border-radius:16px;width:min(570px,92vw);padding:24px}dialog::backdrop{background:#101c3470}h1,h2,p{margin-top:0}hr{border:0;border-top:1px solid #e0e7f2;margin:16px 0}@media(max-width:760px){.shell{display:block}aside{padding:12px}.brand{margin:0}nav{display:flex;flex-wrap:wrap}nav button{width:auto}main,header{padding:16px}.grid,.split{grid-template-columns:1fr}.hero{padding:20px}.hero h1{font-size:27px}}
+
+.catalog-head{display:grid;grid-template-columns:minmax(0,2fr) minmax(150px,1fr);gap:14px;margin:20px 0 14px}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.catalog-card{display:flex;flex-direction:column;margin:0}.catalog-card p{margin-bottom:10px}.catalog-card .actions{margin-top:auto;padding-top:12px}
+.sop-tag{background:#e1f5ee;color:#155745}.catalog-count{margin:16px 0 10px}
+#modal{max-height:88vh;overflow:auto}dl{display:grid;grid-template-columns:5em 1fr;gap:7px 12px}dt{color:#53647f}dd{margin:0}
+@media(max-width:760px){.catalog-grid,.catalog-head{grid-template-columns:1fr}}
+.skill-choice{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1px solid #e0e7f2;border-radius:8px;cursor:pointer}.skill-choice input{margin-top:7px}.skill-choice small{display:block}.skill-selection{margin:8px 0 12px}.skill-selection:empty{display:none}
+
+.hero .composer{padding:0;overflow:hidden;border:1px solid #dce5fb}
+.composer textarea{display:block;min-height:126px;padding:16px 18px;resize:vertical;outline-offset:-3px}
+.composer-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e8edf6}
+.composer-tools .tool-button{background:#f7f9fd}.composer-tools .tool-button:hover{background:#edf2ff}
+.composer-submit{margin-left:auto;white-space:nowrap;padding-inline:22px}
+.composer-context{padding:12px 16px 0}.composer .skill-selection,.composer-files{margin:0;padding:0 16px 12px}
+.composer-files:empty{display:none}.composer-files{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.composer-files .tag{max-width:100%;overflow-wrap:anywhere}
+.home-scenes{align-items:stretch}.home-scenes button{margin:0;text-align:left;padding:15px 16px}
+@media(max-width:480px){.composer-tools{flex-wrap:wrap}.composer-submit{width:100%}.composer textarea{padding:14px}}
+
+.shell>div{min-width:0}header #section{font-weight:700}nav button{font-weight:600}
+.page-heading{background:linear-gradient(115deg,#e6ecff,#f8fbff 75%);border:1px solid #dce5fb;border-radius:20px;padding:24px 28px;margin-bottom:20px}
+.page-heading h1{font-size:30px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.page-heading p{margin:8px 0 0}.page-heading .row{margin-bottom:10px}
+.card{padding:20px;border-color:#dce5f2;overflow-wrap:anywhere}
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.task-list .card{display:flex;flex-direction:column;margin:0}.task-list .card .between{margin-top:auto;padding-top:8px}
+.task-status{margin-left:auto}.empty-state{grid-column:1/-1;margin:0}
+.filter-panel{margin:0 0 16px}.catalog-head{margin:0;grid-template-columns:minmax(0,2fr) minmax(120px,1fr) minmax(145px,auto)}
+.filter-panel .row{margin-top:14px}.filter-panel>small{display:block;margin-top:10px}
+.action-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid #e8edf6}
+.split textarea{display:block;margin-top:12px}.split form,.split section{min-width:0}
+#modal{width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:0;border-radius:20px;color:#15233c;box-shadow:0 20px 65px #14284945}
+#modal::backdrop{background:#101c3490}
+.modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:21px 24px;background:linear-gradient(115deg,#e6ecff,#f8fbff 85%);border-bottom:1px solid #dce5fb}
+.modal-heading h2{margin:0;font-size:22px;line-height:1.35}.modal-heading p{margin:6px 0 0}
+.modal-heading button{flex:none;padding:2px 10px;font-size:20px}
+.modal-body{padding:18px 24px 22px}.modal-body label{margin:0 0 12px}.modal-body label>input:not([type=checkbox]),.modal-body label>select,.modal-body label>textarea{margin-top:5px}
+.modal-body .skill-choice:has(input:checked){background:#eef3ff;border-color:#9fb2fa}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}
+.field-label{display:grid;gap:5px;margin:0;font-size:14px}
+@media(max-width:760px){.page-heading{padding:18px 20px}.page-heading h1{font-size:25px}.task-list,.catalog-head{grid-template-columns:1fr}}
+@media(max-width:480px){header .row small{display:none}.form-grid{grid-template-columns:1fr}.modal-heading,.modal-body{padding-inline:16px}}
+
+.rank-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rank-toolbar{margin-bottom:16px}.rank-toolbar p{margin:0}.rank-panel h2{margin:0 0 5px}
+.rank-panel .row{margin:14px 0}.rank-table-wrap{overflow-x:auto}.rank-table{width:100%;border-collapse:collapse;text-align:left}
+.rank-table th,.rank-table td{padding:11px 6px;border-bottom:1px solid #e7edf6;vertical-align:middle}
+.rank-table th{color:#53647f;font-size:13px}.rank-table tr:last-child td{border-bottom:0}
+.rank-table th:last-child,.rank-table td:last-child{text-align:right;white-space:nowrap}
+.rank-position{display:inline-grid;place-items:center;min-width:25px;border-radius:7px;background:#edf2ff;color:#2949a6;font-weight:700}.rank-table td small{display:block}
+.rank-link{padding:0;background:none;border:0;text-align:left;font-weight:650}.rank-link:hover{background:none;text-decoration:underline}.rank-value{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:920px){.rank-columns{grid-template-columns:1fr}}
+</style>
+<div class="shell"><aside><div class="brand"><span>✦</span> 公关智能工作台</div><nav id="nav"></nav></aside><div><header><span id="section"></span><div class="row"><small>交互原型 · 模拟数据</small><button class="primary" onclick="publish()">＋ 发布任务</button></div></header><main id="view"></main></div></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script>
+const names={home:'AI 工作台',skills:'组织知识',market:'任务广场',rank:'组织共建榜',mine:'我的工作'};
+const scenarios=['生成新品发布的媒体问答','梳理一条突发舆情的事实时间线','整理媒体沟通纪要与跟进事项'];
+const skills=[
+ ['媒体问答生成','产品传播','产品资料、已确认口径','媒体问答和待确认项'],
+ ['公开信源核验','舆情团队','链接、监测材料','逐条出处和事实时间线'],
+ ['媒体沟通纪要','媒体关系','访谈记录、会议纪要','沟通纪要和后续行动'],
+ ['技术表达检查','技术品牌','产品说明、技术数据','证据缺口与表达修订建议']
+];
+const sops=[
+ {name:'产品发布传播 SOP',team:'产品传播',description:'从梳理传播口径到发布后复盘，明确关键确认节点。',input:'产品资料、发布日期、已确认口径',output:'发布传播计划、媒体问答及复盘记录',steps:['整理产品信息与可公开证据','形成传播主张和媒体问答','由业务与传播负责人确认口径','执行发布并记录反馈'],links:[0,3],pending:'请产品负责人确认传播口径及可公开证据。'},
+ {name:'突发舆情响应 SOP',team:'舆情团队',description:'核实公开信息、记录研判依据，并按职责推进响应。',input:'公开信源、监测材料、值班记录',output:'事实时间线、研判记录与响应待办',steps:['记录首发信息与公开信源','核验事实并标注未确认项','提交值班负责人研判与确认','跟踪变化并更新记录'],links:[1],pending:'请值班负责人核验事实并确认后续动作。'},
+ {name:'媒体沟通与跟进 SOP',team:'媒体关系',description:'整理媒体关切，确认对外信息，追踪沟通承诺。',input:'媒体议题、沟通记录、已确认口径',output:'沟通纪要、跟进清单与负责人',steps:['梳理沟通目标与媒体关切','确认可对外沟通的信息','记录共识、待办和负责人','按约定时间跟进'],links:[2,3],pending:'请媒体接口人确认对外沟通安排。'}
+];
+const skillNotes=[
+ ['将产品卖点和证据整理成记者可能追问的问题。','请业务接口人确认测试数据及对外披露范围。'],
+ ['区分原始信源与转述，整理可核验的事实。','请值班负责人核验原始信源。'],
+ ['从沟通记录中提炼关切、共识和下一步。','请媒体接口人核对待办和外部沟通安排。'],
+ ['检查技术说法的准确性、可读性和证据缺口。','请技术接口人确认术语、数据来源和可披露范围。']
+];
+const catalog=[
+ ...skills.map(([name,team,input,output],index)=>({type:'Skill',name,team,input,output,description:skillNotes[index][0],pending:skillNotes[index][1],index})),
+ ...sops.map(sop=>({...sop,type:'SOP'}))
+];
+let catalogType='全部',catalogTeam='全部团队',catalogQuery='',preset=null,manualSkills=[];
+const skillUsageKey='pr-workbench-skill-usage-v1';
+let skillUsage={};
+try{skillUsage=JSON.parse(localStorage.getItem(skillUsageKey)||'{}')}catch{}
+const usageDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let selectedUsageDay='';
+let runSequence=0;
+const newWorkId=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+(++runSequence)+'-'+Math.random();
+function matchSkills(prompt,capability){
+ if(capability?.type==='SOP')return capability.links;
+ const rules=[/发布|新品|问答|记者|通稿|宣发|q&a/i,/舆情|时间线|信源|事实|核验|报道/,/纪要|跟进|访谈|媒体沟通|复盘/,/技术|术语|数据|参数|产品资料|对外说明|表达/];
+ const matched=catalog.filter(item=>item.type==='Skill'&&
+ (prompt.includes(item.name)||rules[item.index]?.test(prompt))).map(item=>item.index);
+ if(matched.includes(0))matched.push(3);
+ if(capability?.type==='Skill')matched.unshift(capability.index);
+ return [...new Set(matched)];
+}
+function recordUsage(work){
+ const day=usageDay();
+ for(const index of work.skillIndices){
+  const days=skillUsage[catalog[index].name]??={};
+  const ids=days[day]??=[];
+  if(!ids.includes(work.id))ids.push(work.id);
+ }
+ try{localStorage.setItem(skillUsageKey,JSON.stringify(skillUsage))}catch{}
+}
+function dailyCount(item){
+ return skillUsage[item.name]?.[selectedUsageDay||usageDay()]?.length??0;
+}
+let rankPeriod=7,personMetric='claimed';
+const personMetrics={
+ claimed:['认领榜','按期间内主动认领的开放任务数排名。'],
+ delivered:['交付榜','按期间内通过验收的已认领任务数排名。'],
+ cross:['跨团队协作榜','按期间内主动认领的其他团队任务数排名。']
+};
+const people=[
+ {name:'林晓',team:'产品传播',daysAgo:[0,1,1,2,3,5,9],accepted:[0,1,2,4],cross:[0,2,3]},
+ {name:'陈澄',team:'媒体关系',daysAgo:[0,0,2,3,5,6,10],accepted:[0,2,3,4,5],cross:[0,2,3,4]},
+ {name:'周宁',team:'舆情团队',daysAgo:[0,1,3,4,6,8],accepted:[0,1,3],cross:[1,3]},
+ {name:'我',team:'技术品牌'}
+];
+const contributionKey='pr-workbench-contributions-v1';
+let contributions={};
+try{contributions=JSON.parse(localStorage.getItem(contributionKey)||'{}')}catch{}
+function rankDate(daysAgo){
+ const date=new Date(usageDay()+'T00:00:00Z');
+ date.setUTCDate(date.getUTCDate()-daysAgo);
+ return date.toISOString().slice(0,10);
+}
+function trackContribution(task,accepted=false){
+ const entry=contributions[task.claimId]??={claimed:usageDay(),cross:Boolean(task.team&&task.team!=='技术品牌')};
+ if(accepted)entry.delivered=usageDay();
+ try{localStorage.setItem(contributionKey,JSON.stringify(contributions))}catch{}
+}
+function rankedRows(entries){
+ const sorted=entries.slice().sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name,'zh-CN'));
+ let prevValue,rank=0;
+ return sorted.map((entry,index)=>{
+  if(entry.value!==prevValue)rank=index+1;
+  prevValue=entry.value;
+  return '<tr><td>'+(entry.value?'<span class="rank-position">'+rank+'</span>':'—')+'</td><td>'+
+   (entry.action?'<button class="rank-link" onclick="'+entry.action+'">'+esc(entry.name)+'</button>':'<strong>'+esc(entry.name)+'</strong>')+
+   '<small>'+esc(entry.team)+'</small></td><td class="rank-value">'+entry.value+'</td></tr>';
+ }).join('');
+}
+function rankTable(entries,nameLabel,valueLabel){
+ return '<div class="rank-table-wrap"><table class="rank-table"><thead><tr><th scope="col">排名</th><th scope="col">'+nameLabel+'</th><th scope="col">'+valueLabel+'</th></tr></thead><tbody>'+rankedRows(entries)+'</tbody></table></div>';
+}
+function setRankPeriod(days){rankPeriod=days;render()}
+function setPersonMetric(metric){personMetric=metric;render()}
+function rankPage(){
+ const today=usageDay(),from=rankDate(rankPeriod-1);
+ const inPeriod=day=>Boolean(day&&day>=from&&day<=today);
+ const skillRows=catalog.filter(item=>item.type==='Skill').map(item=>({
+  name:item.name,team:item.team,action:'showCapability('+item.index+')',
+  value:new Set(Object.entries(skillUsage[item.name]||{}).filter(([day])=>inPeriod(day)).flatMap(([,ids])=>ids)).size
+ }));
+ const individualRows=people.map(person=>{
+  const samples=person.daysAgo?.map((offset,index)=>({
+   claimed:rankDate(offset),delivered:person.accepted.includes(index)?rankDate(offset):'',cross:person.cross.includes(index)
+  }))??Object.values(contributions);
+  const value=samples.filter(item=>personMetric==='delivered'?inPeriod(item.delivered):inPeriod(item.claimed)&&(personMetric!=='cross'||item.cross)).length;
+  return {name:person.name,team:person.team,value};
+ });
+ return pageHeading('组织共建榜','查看哪些 Skill 被更多任务使用，以及同事在开放任务中的贡献。')+
+ '<section class="card row between rank-toolbar"><div class="row" aria-label="统计周期">'+[[1,'今天'],[7,'近 7 天'],[30,'近 30 天']].map(([days,label])=>btn(label,'setRankPeriod('+days+')',rankPeriod===days?'primary':'')).join('')+'</div><small>北京时间 · '+from+(from===today?'':' 至 '+today)+'</small></section>'+
+ '<div class="rank-columns"><section class="card rank-panel"><h2>Skill 调用榜</h2><p class="muted">按期间内调用过该 Skill 的任务数排名，同一任务只计一次。</p>'+
+ rankTable(skillRows,'Skill / 维护团队','调用任务数')+(!skillRows.some(item=>item.value)?'<p class="muted">本周期暂无调用记录。</p>':'')+'</section>'+
+ '<section class="card rank-panel"><h2>个人任务榜</h2><div class="row" aria-label="个人榜单类型">'+Object.entries(personMetrics).map(([key,[label]])=>btn(label,"setPersonMetric('"+key+"')",key===personMetric?'primary':'')).join('')+'</div>'+
+ '<p class="muted">'+personMetrics[personMetric][1]+'</p>'+rankTable(individualRows,'个人 / 所属团队','任务数')+
+ '<small>其他同事为演示数据，「我」取自本原型的操作记录。</small></section></div>';
+}
+let tasks=[
+ {id:1,team:'产品传播',title:'补充新品发布的媒体追问',area:'产品发布',role:'Builder',mode:'开放认领',owner:'待认领',status:'待认领',due:'周三 17:00',desc:'补充 5 个媒体可能追问的问题，标记涉及技术或数据的待核实项。'},
+ {id:2,team:'舆情团队',title:'梳理公开报道的事实时间线',area:'舆情',role:'Builder',mode:'开放认领',owner:'待认领',status:'待认领',due:'今天 16:00',desc:'整理公开信源，标注来源、发布时间和信息确认状态。'},
+ {id:3,title:'确认媒体沟通的后续安排',area:'外部关系',role:'Seller',mode:'指定负责人',owner:'我',status:'进行中',due:'今天 18:00',desc:'整理需要进一步确认的事项，记录各方负责人和约定时间。'}
+];
+let page='home',selected=null,work=null,filter='全部',tab='我负责';
+const el=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(label,action,style='')=>'<button class="'+style+'" onclick="'+action+'">'+label+'</button>';
+function pageHeading(title,description='',meta=''){
+ return '<section class="page-heading">'+meta+'<h1>'+esc(title)+'</h1>'+(description?'<p class="muted">'+esc(description)+'</p>':'')+'</section>';
+}
+function showDialog(title,body,description=''){
+ const modal=el('modal');
+ modal.innerHTML='<div class="modal-heading"><div><h2 id="modalTitle">'+esc(title)+'</h2>'+
+ (description?'<p class="muted">'+esc(description)+'</p>':'')+'</div><button type="button" aria-label="关闭" onclick="closeAbilityDetails()">×</button></div><div class="modal-body">'+body+'</div>';
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function go(next){page=next;render();window.scrollTo(0,0)}
+function render(){
+ el('nav').innerHTML=Object.entries(names).map(([key,label])=>btn(label,"go('"+key+"')",page===key?'active':'')).join('');
+ el('section').textContent=names[page]||({result:'AI 成果',detail:'任务详情'}[page]);
+ el('view').innerHTML=({home,market,mine,rank:rankPage,skills:skillsPage,result,detail}[page])();
+}
+function home(){
+ return '<section class="hero"><h1>你想完成什么？</h1><p class="muted">描述公关目标，AI 会自动匹配相关 Skill，你也可以手动指定。</p>'+
+ '<form class="composer" onsubmit="start(event)">'+(preset?'<div class="row composer-context"><span class="tag">已选用 · '+esc(preset.name)+'</span><button type="button" onclick="clearPreset()">取消选用</button></div>':'')+
+ '<textarea id="prompt" required aria-label="工作目标" placeholder="例如：帮我准备下周产品发布的媒体问答"></textarea>'+
+ '<div id="manualSelection" class="row skill-selection" aria-live="polite">'+manualSelection()+'</div>'+
+ '<div id="composerFiles" class="composer-files" aria-live="polite"></div>'+
+ '<div class="composer-tools"><div class="row"><button class="tool-button" type="button" onclick="pickSkills()">选取 Skill</button>'+
+ '<button class="tool-button" type="button" onclick="chooseAttachments()">＋ 添加附件</button><input type="file" id="attachment" multiple hidden onchange="showAttachments()"></div>'+
+ '<button type="submit" class="primary composer-submit">开始处理</button></div></form></section>'+
+ '<section class="section"><h2>常用场景</h2><div class="grid home-scenes">'+scenarios.map((scene,index)=>'<button class="card" onclick="demo('+index+')">'+scene+'</button>').join('')+'</div></section>'+
+ '<section class="section"><h2>待我处理</h2>'+cards(tasks.filter(task=>task.owner==='我'&&task.status!=='已完成'))+'</section>';
+}
+function chooseAttachments(){el('attachment').click()}
+function showAttachments(){
+ const files=Array.from(el('attachment').files,file=>'<span class="tag">'+esc(file.name)+'</span>');
+ el('composerFiles').innerHTML=files.join('')+(files.length?'<button type="button" onclick="clearAttachments()">移除附件</button>':'');
+}
+function clearAttachments(){el('attachment').value='';showAttachments()}
+function manualSelection(){
+ if(!manualSkills.length)return '';
+ return manualSkills.map(index=>'<span class="tag">'+esc(catalog[index].name)+'</span>').join('')+
+ '<button type="button" onclick="setManualSkills([])">恢复自动匹配</button>';
+}
+function setManualSkills(indices){
+ manualSkills=indices;
+ el('manualSelection').innerHTML=manualSelection();
+}
+function pickSkills(){
+ showDialog('选取 Skill','<form onsubmit="applySkillSelection(event)">'+catalog.filter(item=>item.type==='Skill').map(item=>
+ '<label class="skill-choice"><input type="checkbox" name="skill" value="'+item.index+'"'+(manualSkills.includes(item.index)?' checked':'')+'><span><strong>'+esc(item.name)+'</strong><small>'+esc(item.team)+' · '+esc(item.description)+'</small></span></label>').join('')+
+ '<div class="action-bar"><button type="button" onclick="closeAbilityDetails()">取消</button><button class="primary">应用选择</button></div></form>',
+ '可以多选。清空后由 AI 自动匹配。已选 SOP 会调用其关联 Skill。');
+}
+function applySkillSelection(event){
+ event.preventDefault();
+ setManualSkills(new FormData(event.target).getAll('skill').map(Number));
+ closeAbilityDetails();
+}
+function demo(i){el('prompt').value=scenarios[i];el('prompt').focus()}
+function clearPreset(){preset=null;el('view').querySelector('.composer-context').remove();el('prompt').focus()}
+const demoDrafts=[
+ 'Q：这次产品发布重点解决什么问题？\nA：建议用一个典型使用场景说明用户遇到的问题，以及产品如何处理。具体功能以业务确认版本为准。\n\nQ：有哪些数据支撑产品效果？\nA：待核实测试口径、比较基准和可公开范围。',
+ '已确认事实：示例中尚无可核验的原始信源。\n待补信息：首发链接、发布时间、原始表述。\n下一步：由值班同事核验原始信源后补录时间线。',
+ '沟通重点：整理对方关切及已经达成的共识。\n待确认：可公开信息范围、下一轮沟通时间。\n跟进：由接口人补充责任人及截止时间。'
+ ];
+demoDrafts.push('技术表达检查清单\n1、核对术语与产品文档是否一致。\n2、逐条补充技术数据来源和适用条件。\n3、标记待确认的对外表述。');
+function runWork(prompt,capability,files='',id=newWorkId(),manual=[]){
+ const skillIndices=manual.length
+  ?[...new Set([...manual,...(capability?.type==='SOP'?capability.links:capability?.type==='Skill'?[capability.index]:[])])]
+  :matchSkills(prompt,capability);
+ const draft=capability?.type==='SOP'
+  ?capability.steps.map((step,index)=>(index+1)+'、'+step+'（待执行）').join('\n')+'\n\n需要的输入：'+capability.input+'\n交付物：'+capability.output+'\n\nSkill 示例成果\n'+skillIndices.map(index=>catalog[index].name+'\n'+demoDrafts[index]).join('\n\n')
+  :skillIndices.map(index=>catalog[index].name+'\n'+demoDrafts[index]).join('\n\n')||'当前目录没有匹配的 Skill。请补充希望交付的内容，或在组织知识里选择一项。';
+ work={id,prompt,capability,files,skillIndices,draft,manual};
+ recordUsage(work);
+ go('result');
+}
+function start(event){
+ event.preventDefault();
+ const prompt=el('prompt').value.trim();
+ if(!prompt)return;
+ const capability=preset;
+ preset=null;
+ const manual=manualSkills;
+ manualSkills=[];
+ runWork(prompt,capability,Array.from(el('attachment').files,file=>file.name).join('、'),undefined,manual);
+}
+function rerunWork(){runWork(work.prompt,work.capability,work.files,work.id,work.manual)}
+function saveDraft(){work.draft=el('draft').value;el('saved').textContent='已暂存在本次原型会话'}
+function result(){if(!work)return home();return pageHeading('AI 成果','查看本次调用，编辑成果或发起协作。')+'<div class="split"><section><div class="card"><h3>工作目标</h3><p>'+esc(work.prompt)+'</p><small>参考资料 '+esc(work.files||'未选择')+' · 原型仅显示文件名</small><hr><h3>本次调用</h3>'+usedCapabilities()+'</div><div class="card"><h3>待人工确认</h3><p>'+pending()+'</p>'+btn('发起协作','publish(true)','primary')+'</div></section><section class="card"><h3>可编辑成果</h3><textarea aria-label="调整成果" id="draft" style="min-height:245px">'+esc(work.draft)+'</textarea><div class="action-bar">'+btn('重新运行','rerunWork()')+btn('加入已有任务','attach()')+btn('暂存成果','saveDraft()','primary')+'<small id="saved"></small></div></section></div>'}
+function usedCapabilities(){
+ const items=[...(work.capability?.type==='SOP'?[work.capability]:[]),...work.skillIndices.map(index=>catalog[index])];
+ return items.length?items.map(item=>'<span class="tag">'+item.type+' · '+esc(item.name)+'</span>').join(''):'<small>暂未匹配到 Skill</small>';
+}
+function pending(){
+ return esc(work.capability?.pending||(work.skillIndices.map(index=>catalog[index].pending).join(' ')||'请补充任务背景和预期交付物。'));
+}
+function cards(list){return '<div class="task-list">'+(list.length?list.map(t=>'<article class="card"><div><span class="tag">'+esc(t.area)+'</span><span class="tag">'+esc(t.role)+'</span><small>'+esc(t.status)+'</small></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p><div class="row between"><small>截止 '+esc(t.due)+' · '+esc(t.owner)+'</small>'+btn('查看任务','openTask('+t.id+')')+'</div></article>').join(''):'<p class="card empty-state muted">这里暂时没有任务。</p>')+'</div>'}
+function market(){return pageHeading('任务广场','按任务类型找到可以参与的开放协作。')+'<div class="card row">'+['全部','产品发布','舆情','外部关系','日常业务'].map(a=>btn(a,"setFilter('"+a+"')",a===filter?'primary':'')).join('')+'</div><div class="section">'+cards(tasks.filter(t=>t.status==='待认领'&&(filter==='全部'||t.area===filter)))+'</div>'}
+function setFilter(value){filter=value;render()}
+function mine(){return pageHeading('我的工作','查看负责、发起和待确认的任务。')+'<div class="card row">'+['我负责','我发起','待我确认'].map(a=>btn(a,"setTab('"+a+"')",a===tab?'primary':'')).join('')+'</div><div class="section">'+cards(tasks.filter(t=>tab==='我发起'?t.mine:tab==='待我确认'?t.mine&&t.status==='待验收':t.owner==='我'))+'</div>'}
+function setTab(value){tab=value;render()}
+function skillsPage(){
+ const teams=['全部团队',...new Set(catalog.map(item=>item.team))];
+ return pageHeading('组织知识','查找公关部可调用的 Skill 和 SOP，带入 AI 工作台使用。')+
+ '<section class="card filter-panel"><div class="catalog-head"><label class="field-label">搜索能力<input type="search" id="catalogQuery" placeholder="名称、团队或适用场景" value="'+esc(catalogQuery)+'" oninput="catalogQuery=this.value;refreshCatalog()"></label>'+
+ '<label class="field-label">维护团队<select onchange="catalogTeam=this.value;refreshCatalog()">'+teams.map(team=>'<option'+(team===catalogTeam?' selected':'')+'>'+esc(team)+'</option>').join('')+'</select></label>'+
+ '<label class="field-label">统计日期<input type="date" value="'+esc(selectedUsageDay||usageDay())+'" onchange="selectedUsageDay=this.value;refreshCatalog()"></label></div>'+
+ '<div class="row" id="catalogTabs">'+catalogTabs()+'</div><small>按北京时间统计，同一任务当天对同一 Skill 只计一次。</small></section><div id="catalogResults" aria-live="polite">'+catalogResults()+'</div>';
+}
+function catalogTabs(){
+ return ['全部','Skill','SOP'].map(type=>btn(type+' · '+catalog.filter(item=>type==='全部'||item.type===type).length,"setCatalogType('"+type+"')",type===catalogType?'primary':'')).join('');
+}
+function setCatalogType(type){catalogType=type;el('catalogTabs').innerHTML=catalogTabs();refreshCatalog()}
+function refreshCatalog(){el('catalogResults').innerHTML=catalogResults()}
+function catalogResults(){
+ const query=catalogQuery.trim().toLowerCase();
+ const items=catalog.filter(item=>(catalogType==='全部'||item.type===catalogType)&&(catalogTeam==='全部团队'||item.team===catalogTeam)&&
+ [item.name,item.team,item.description,item.input,item.output].some(value=>value.toLowerCase().includes(query)));
+ return '<p class="catalog-count muted">共 '+items.length+' 项能力</p>'+(!items.length?'<p>没有符合当前条件的能力。</p>':'<div class="catalog-grid">'+items.map(item=>{
+  const index=catalog.indexOf(item);
+  return '<article class="card catalog-card"><div><span class="tag '+(item.type==='SOP'?'sop-tag':'')+'">'+item.type+'</span><small>'+esc(item.team)+'</small></div><h3>'+esc(item.name)+'</h3><p>'+esc(item.description)+'</p><small>预期产出 · '+esc(item.output)+'</small>'+(item.type==='Skill'?'<p><strong>'+dailyCount(item)+'</strong> <small>'+((selectedUsageDay||usageDay())===usageDay()?'今日':'当日')+'调用任务数</small></p>':'')+'<div class="row actions">'+btn('查看详情','showCapability('+index+')')+btn(item.type==='SOP'?'按 SOP 启动':'调用 Skill','useCapability('+index+')','primary')+'</div></article>';
+ }).join('')+'</div>');
+}
+function showCapability(index){
+ const item=catalog[index];
+ showDialog(item.name,'<span class="tag '+(item.type==='SOP'?'sop-tag':'')+'">'+item.type+'</span><dl><dt>维护团队</dt><dd>'+esc(item.team)+'</dd><dt>所需输入</dt><dd>'+esc(item.input)+'</dd><dt>预期产出</dt><dd>'+esc(item.output)+'</dd>'+(item.type==='Skill'?'<dt>调用任务</dt><dd>'+esc(selectedUsageDay||usageDay())+' · '+dailyCount(item)+' 个</dd>':'')+'</dl>'+
+ (item.steps?'<h3>执行步骤</h3><ol>'+item.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><h3>关联 Skill</h3><div class="row">'+item.links.map(link=>btn(esc(catalog[link].name),'showCapability('+link+')')).join('')+'</div><hr>':'')+
+ '<div class="action-bar">'+btn('关闭','closeAbilityDetails()')+btn(item.steps?'按 SOP 启动':'调用 Skill','useCapability('+index+')','primary')+'</div>',item.description);
+}
+function closeAbilityDetails(){el('modal').close()}
+function useCapability(index){
+ preset=catalog[index];
+ if(el('modal').open)el('modal').close();
+ go('home');
+ el('prompt').value=(preset.type==='SOP'?'请按「':'请调用「')+preset.name+'」'+(preset.type==='SOP'?'生成执行计划。':'处理以下需求：');
+ el('prompt').focus();
+}
+function openTask(id){selected=tasks.find(t=>t.id===id);go('detail')}
+function detail(){const t=selected;return pageHeading(t.title,'','<div class="row"><span class="tag">'+esc(t.area)+'</span><span class="tag">'+esc(t.status)+'</span></div>')+'<div class="split"><section class="card"><h3>任务目标</h3><p>'+esc(t.desc)+'</p><hr><dl><dt>负责人</dt><dd>'+esc(t.owner)+'</dd><dt>角色</dt><dd>'+esc(t.role)+'</dd><dt>截止时间</dt><dd>'+esc(t.due)+'</dd><dt>分配方式</dt><dd>'+esc(t.mode)+'</dd></dl>'+ (t.status==='待认领'?btn('认领任务','claim()','primary'):'')+'</section><section class="card"><h3>材料与成果</h3>'+(t.context?'<small>AI 工作目标 · '+esc(t.context)+'</small>':'')+'<textarea id="output" aria-label="任务成果" placeholder="在这里补充或提交成果">'+esc(t.output||'')+'</textarea><div class="action-bar">'+(t.status==='进行中'?btn('用 AI 继续','continueAI()')+btn('提交成果','submitTask()','primary'):'')+(t.status==='待验收'?btn('确认交付','accept()','primary'):'')+'</div><small id="notice"></small></section></div>'}
+function claim(){selected.owner='我';selected.status='进行中';selected.claimId=newWorkId();trackContribution(selected);render()}
+function submitTask(){const value=el('output').value.trim();if(!value){el('notice').textContent='请先填写交付成果';return}selected.output=value;selected.status='待验收';render()}
+function accept(){selected.status='已完成';if(selected.claimId)trackContribution(selected,true);render()}
+function continueAI(){
+ selected.output=el('output').value;
+ selected.workId??=newWorkId();
+ runWork(selected.title+'。'+selected.desc,undefined,'',selected.workId);
+}
+function linkWorkToTask(task){
+ const targetId=task.workId??work.id;
+ if(targetId!==work.id){
+  for(const days of Object.values(skillUsage)){
+   for(const day of Object.keys(days)){
+    if(days[day].includes(work.id))days[day]=[...new Set(days[day].map(id=>id===work.id?targetId:id))];
+   }
+  }
+  work.id=targetId;
+  try{localStorage.setItem(skillUsageKey,JSON.stringify(skillUsage))}catch{}
+ }
+ task.workId=targetId;
+}
+function publish(fromAI=false){
+ if(fromAI)work.draft=el('draft').value;
+ showDialog('发布任务','<form onsubmit="createTask(event,'+fromAI+')"><div class="form-grid"><label class="wide">任务名称<input name="title" required value="'+(fromAI?'确认 AI 成果中的待核实事项':'')+'"></label><label class="wide">交付要求<textarea name="desc" required>'+(fromAI?pending():'')+'</textarea></label><label>截止时间<input name="due" required placeholder="例如：周三 17:00"></label><label>任务类型<select name="area"><option>产品发布</option><option>舆情</option><option>外部关系</option><option>日常业务</option></select></label><label>协作角色<select name="role"><option>Builder</option><option>Seller</option></select></label><label>分配方式<select name="mode" onchange="document.getElementById(\'ownerField\').hidden=this.selectedIndex===0"><option>开放认领</option><option>指定负责人</option></select></label><div id="ownerField" class="wide" hidden><label>负责人<input name="owner" placeholder="例如：业务接口人"></label></div></div>'+(fromAI?'<p class="muted">将带上当前 AI 成果及工作目标。</p>':'')+'<div class="action-bar"><button type="button" onclick="closeAbilityDetails()">取消</button><button class="primary">确认发布</button></div></form>',
+ '填写交付要求，并选择开放认领或指定负责人。');
+}
+function createTask(event,fromAI){event.preventDefault();const data=Object.fromEntries(new FormData(event.target));const open=data.mode==='开放认领';if(!open&&!data.owner.trim()){event.target.elements.owner.focus();return}const task={...data,id:Date.now(),team:'技术品牌',owner:open?'待认领':data.owner.trim(),status:open?'待认领':'进行中',mine:true};if(fromAI){task.context=work.prompt;task.output=work.draft}tasks.unshift(task);el('modal').close();openTask(task.id)}
+function attach(){work.draft=el('draft').value;showDialog('加入已有任务','<form onsubmit="attachTo(event)"><label>选择任务<select name="task">'+tasks.map(t=>'<option value="'+t.id+'">'+esc(t.title)+'</option>').join('')+'</select></label><div class="action-bar"><button type="button" onclick="closeAbilityDetails()">取消</button><button class="primary">加入任务</button></div></form>','将当前 AI 成果添加到选定任务。')}
+function attachTo(event){event.preventDefault();const t=tasks.find(item=>item.id===Number(event.target.elements.task.value));linkWorkToTask(t);t.context=work.prompt;t.output=[t.output,work.draft].filter(Boolean).join('\n\n');el('modal').close();openTask(t.id)}
+render();
+</script></html>
