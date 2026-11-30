@@ -53,11 +53,26 @@
 .rank-position{display:inline-grid;place-items:center;min-width:25px;border-radius:7px;background:#edf2ff;color:#2949a6;font-weight:700}.rank-table td small{display:block}
 .rank-link{padding:0;background:none;border:0;text-align:left;font-weight:650}.rank-link:hover{background:none;text-decoration:underline}.rank-value{font-variant-numeric:tabular-nums;font-weight:700}
 @media(max-width:920px){.rank-columns{grid-template-columns:1fr}}
+
+.overview-hero{margin-bottom:18px}.overview-hero h1{max-width:18em}.overview-hero button{white-space:nowrap}
+.overview-flow,.overview-metrics{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-flow article{background:#f1f5ff;border:1px solid #e1e9fc;border-radius:12px;padding:13px;min-width:0}
+.overview-flow h3{margin:0 0 5px;font-size:16px}.overview-flow p{margin:0;color:#53647f}
+.overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+.overview-metrics .card{margin:0}.metric-number{display:block;font-size:30px;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums;margin:5px 0}
+.overview-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;margin:12px 0}
+.chart-day{display:grid;text-align:center;align-items:end;grid-template-rows:140px auto;gap:6px;min-width:0}
+.chart-column{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:13px;color:#35476b}
+.chart-bar{display:block;width:78%;max-width:32px;background:#b5c5fd;border-radius:5px 5px 0 0;min-height:2px}.chart-day:nth-child(n+8) .chart-bar{background:#3156e8}
+.chart-day small{font-size:12px;white-space:nowrap}.overview-panels .card{min-width:0}
+.overview-note{margin:0 0 12px}.overview-controls{margin-bottom:16px}
+@media(max-width:980px){.overview-panels{grid-template-columns:1fr}.overview-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.overview-metrics{grid-template-columns:1fr}.chart-day small{font-size:10px;writing-mode:vertical-rl;margin:auto}.overview-hero h1{font-size:25px}}
 </style>
 <div class="shell"><aside><div class="brand"><span>✦</span> 公关智能工作台</div><nav id="nav"></nav></aside><div><header><span id="section"></span><div class="row"><small>交互原型 · 模拟数据</small><button class="primary" onclick="publish()">＋ 发布任务</button></div></header><main id="view"></main></div></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <script>
-const names={home:'AI 工作台',skills:'组织知识',market:'任务广场',rank:'组织共建榜',mine:'我的工作'};
+const names={overview:'智能组织总览',home:'AI 工作台',skills:'组织知识',market:'任务广场',rank:'组织共建榜',mine:'我的工作'};
 const scenarios=['生成新品发布的媒体问答','梳理一条突发舆情的事实时间线','整理媒体沟通纪要与跟进事项'];
 const skills=[
  ['媒体问答生成','产品传播','产品资料、已确认口径','媒体问答和待确认项'],
@@ -177,7 +192,7 @@ let tasks=[
  {id:2,team:'舆情团队',title:'梳理公开报道的事实时间线',area:'舆情',role:'Builder',mode:'开放认领',owner:'待认领',status:'待认领',due:'今天 16:00',desc:'整理公开信源，标注来源、发布时间和信息确认状态。'},
  {id:3,title:'确认媒体沟通的后续安排',area:'外部关系',role:'Seller',mode:'指定负责人',owner:'我',status:'进行中',due:'今天 18:00',desc:'整理需要进一步确认的事项，记录各方负责人和约定时间。'}
 ];
-let page='home',selected=null,work=null,filter='全部',tab='我负责';
+let page='overview',selected=null,work=null,filter='全部',tab='我负责';
 const el=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(label,action,style='')=>'<button class="'+style+'" onclick="'+action+'">'+label+'</button>';
@@ -195,7 +210,41 @@ function go(next){page=next;render();window.scrollTo(0,0)}
 function render(){
  el('nav').innerHTML=Object.entries(names).map(([key,label])=>btn(label,"go('"+key+"')",page===key?'active':'')).join('');
  el('section').textContent=names[page]||({result:'AI 成果',detail:'任务详情'}[page]);
- el('view').innerHTML=({home,market,mine,rank:rankPage,skills:skillsPage,result,detail}[page])();
+ el('view').innerHTML=({overview,home,market,mine,rank:rankPage,skills:skillsPage,result,detail}[page])();
+}
+let overviewMode='sample';
+const overviewExamples=[4,5,4,6,5,7,4,7,8,8,9,8,10,9];
+const organizationFlow=[
+ ['提出任务','业务支持、产品发布、舆情、外部关系'],
+ ['分配与认领','职责明确的任务可指定负责人，开放任务进入任务广场。'],
+ ['人机协作','AI 调用 Skill 或 SOP，Builder 负责构建，Seller 负责沟通协调。'],
+ ['验收与沉淀','交付后由人验收，可复用的方法进入组织知识。']
+];
+function setOverviewMode(mode){overviewMode=mode;render()}
+function overview(){
+ const sample=overviewMode==='sample';
+ const dates=Array.from({length:14},(_,index)=>rankDate(13-index));
+ const skills=catalog.filter(item=>item.type==='Skill');
+ const recordedCount=day=>new Set(skills.flatMap(item=>skillUsage[item.name]?.[day]??[])).size;
+ const totals=sample?overviewExamples:dates.map(recordedCount);
+ const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
+ const current=mean(totals.slice(7)),prior=mean(totals.slice(0,7));
+ const delta=prior?Math.round((current/prior-1)*100):null;
+ const skillRows=skills.map((item,index)=>({
+  name:item.name,team:item.team,action:'showCapability('+item.index+')',
+  value:sample?[31,22,18,27][index]??0:new Set(dates.slice(7).flatMap(day=>skillUsage[item.name]?.[day]??[])).size
+ }));
+ const scale=Math.max(1,...totals);
+ return '<section class="hero overview-hero"><div class="row between"><div><h1>公关部智能组织总览</h1><p class="muted">从任务流转到能力复用，查看人和 AI 如何协作。</p></div>'+btn('进入 AI 工作台',"go('home')",'primary')+'</div></section>'+
+ '<section class="card"><h2>任务如何在组织中流转</h2><div class="overview-flow">'+organizationFlow.map(([title,detail])=>'<article><h3>'+title+'</h3><p>'+detail+'</p></article>').join('')+'</div></section>'+
+ '<div class="row between overview-controls"><div class="row" aria-label="数据来源">'+btn('演示数据',"setOverviewMode('sample')",sample?'primary':'')+btn('本浏览器记录',"setOverviewMode('local')",sample?'':'primary')+'</div><small>北京时间 · 含当天</small></div>'+
+ '<p class="muted overview-note">'+(sample?'以下为模拟数据，用于展示看板。':'仅统计本浏览器中至少调用过一次 Skill 的 AI 任务。')+'</p>'+
+ '<div class="overview-metrics"><article class="card"><span>近 7 天日均处理任务</span><strong class="metric-number">'+current.toFixed(1)+'</strong><small>个任务 / 天</small></article>'+
+ '<article class="card"><span>前 7 天日均处理任务</span><strong class="metric-number">'+prior.toFixed(1)+'</strong><small>个任务 / 天</small></article>'+
+ '<article class="card"><span>日均任务数环比</span><strong class="metric-number">'+(delta===null?'—':(delta>0?'+':'')+delta+'%')+'</strong><small>'+(delta===null?'前 7 天为零，无可比基准':'近 7 天对比前 7 天')+'</small></article></div>'+
+ '<div class="split overview-panels"><section class="card"><h2>近 7 天调用的 Skill</h2>'+rankTable(skillRows,'Skill / 维护团队','任务数')+
+ '<small>同一任务可调用多个 Skill，每个 Skill 分别计数。</small></section>'+
+ '<section class="card"><h2>近 14 天任务处理趋势</h2><small>浅蓝为前 7 天，深蓝为近 7 天。每天按任务去重。</small><div class="overview-chart" role="list" aria-label="每日 AI 任务数">'+totals.map((count,index)=>'<div class="chart-day" role="listitem" aria-label="'+dates[index]+'，'+count+' 个任务"><div class="chart-column"><span>'+count+'</span><span class="chart-bar" style="height:'+Math.round(count/scale*76)+'%"></span></div><small>'+dates[index].slice(5)+'</small></div>').join('')+'</div></section></div>';
 }
 function home(){
  return '<section class="hero"><h1>你想完成什么？</h1><p class="muted">描述公关目标，AI 会自动匹配相关 Skill，你也可以手动指定。</p>'+
