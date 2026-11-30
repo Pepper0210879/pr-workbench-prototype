@@ -55,7 +55,9 @@
 @media(max-width:920px){.rank-columns{grid-template-columns:1fr}}
 
 .overview-hero{margin-bottom:18px}.overview-hero h1{max-width:18em}.overview-hero button{white-space:nowrap}
-.overview-metrics{display:grid;gap:12px}
+.overview-flow,.overview-metrics{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-flow article{background:#f1f5ff;border:1px solid #e1e9fc;border-radius:12px;padding:13px;min-width:0}
+.overview-flow h3{margin:0 0 5px;font-size:16px}.overview-flow p{margin:0;color:#53647f}
 .overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
 .overview-metrics .card{margin:0}.metric-number{display:block;font-size:30px;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums;margin:5px 0}
 .overview-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;margin:12px 0}
@@ -64,26 +66,8 @@
 .chart-bar{display:block;width:78%;max-width:32px;background:#b5c5fd;border-radius:5px 5px 0 0;min-height:2px}.chart-day:nth-child(n+8) .chart-bar{background:#3156e8}
 .chart-day small{font-size:12px;white-space:nowrap}.overview-panels .card{min-width:0}
 .overview-note{margin:0 0 12px}.overview-controls{margin-bottom:16px}
-@media(max-width:980px){.overview-panels{grid-template-columns:1fr}}
+@media(max-width:980px){.overview-panels{grid-template-columns:1fr}.overview-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.overview-metrics{grid-template-columns:1fr}.chart-day small{font-size:10px;writing-mode:vertical-rl;margin:auto}.overview-hero h1{font-size:25px}}
-
-.org-map{display:grid;grid-template-columns:1.1fr .8fr 1.2fr;gap:24px;align-items:stretch;margin-top:16px}
-.org-stage{position:relative;min-width:0;padding:14px;border:1px solid #dce5f5;border-radius:14px;background:#f6f8ff}
-.org-stage:not(:last-child)::after{content:"";position:absolute;top:50%;right:-20px;width:14px;height:8px;background:#8c9fdc;clip-path:polygon(0 38%,65% 38%,65% 0,100% 50%,65% 100%,65% 62%,0 62%)}
-.org-stage h3{margin:0 0 10px;font-size:16px}.org-nodes{display:grid;gap:8px}.org-nodes.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-.org-node{display:grid;align-content:center;justify-items:start;gap:5px;width:100%;min-height:67px;text-align:left;padding:8px 10px;font-weight:650;color:#23375d}
-.org-node[aria-pressed=true]{background:#e8eeff;border-color:#8da4f4;color:#2341ad}
-.org-people{display:flex;gap:3px;height:22px;align-items:end;color:#536fe0}.org-person{position:relative;width:13px;height:21px;display:block;color:inherit}
-.org-person::before,.org-person::after{content:"";display:block;background:currentColor;margin:auto}
-.org-person::before{width:8px;height:8px;border-radius:50%;margin-bottom:2px}
-.org-person::after{width:13px;height:11px;border-radius:7px 7px 3px 3px}
-.org-person:nth-child(2n){opacity:.64;transform:scale(.85);transform-origin:bottom}
-.org-person:nth-child(3n){opacity:.42}
-.org-green{color:#208570}.org-purple{color:#7556c7}
-.org-ai-mark{display:grid;place-items:center;width:26px;height:22px;border-radius:6px;background:#e7eaff;color:#613ac1;font-size:12px}
-.org-detail{margin:14px 0 0;padding:11px 14px;background:#f5f8ff;border-left:3px solid #8da4f4;border-radius:5px}
-.org-detail strong{margin-right:8px}
-@media(max-width:800px){.org-map{grid-template-columns:1fr;gap:17px}.org-stage:not(:last-child)::after{top:auto;bottom:-14px;right:calc(50% - 7px);transform:rotate(90deg)}.org-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="shell"><aside><div class="brand"><span>✦</span> 公关智能工作台</div><nav id="nav"></nav></aside><div><header><span id="section"></span><div class="row"><small>交互原型 · 模拟数据</small><button class="primary" onclick="publish()">＋ 发布任务</button></div></header><main id="view"></main></div></div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
@@ -230,43 +214,12 @@ function render(){
 }
 let overviewMode='sample';
 const overviewExamples=[4,5,4,6,5,7,4,7,8,8,9,8,10,9];
-const organizationStages=[
- {title:'各团队提出任务',nodes:[
-  ['业务支持',3,'blue','梳理业务需求和交付标准，提出任务。'],
-  ['产品发布',3,'purple','提出媒体问答、技术表达与发布材料等任务。'],
-  ['舆情响应',3,'green','提出公开信源核验、事实梳理等任务。'],
-  ['外部关系',3,'blue','提出媒体沟通、纪要与跟进等任务。']
- ]},
- {title:'平台匹配合适的执行方式',nodes:[
-  ['任务广场',4,'blue','可跨团队协作的任务公开认领，职责明确的任务可指定负责人。'],
-  ['AI 工作台',0,'purple','AI 自动匹配 Skill，也支持手动选取 Skill 或按 SOP 执行。']
- ]},
- {title:'人和 AI 协作交付',nodes:[
-  ['Builder',3,'blue','跨团队认领分析、写作、制作等任务，使用 Skill 生成初稿并完善成果。'],
-  ['Seller',3,'green','按任务协调业务、媒体和合作方，明确需求与交付边界。'],
-  ['负责人验收',2,'purple','检查成果是否满足任务目标，确认交付或退回调整。'],
-  ['沉淀组织知识',2,'green','将可复用的工作方法沉淀为 Skill 与 SOP，供后续任务调用。']
- ]}
+const organizationFlow=[
+ ['提出任务','业务支持、产品发布、舆情、外部关系'],
+ ['分配与认领','职责明确的任务可指定负责人，开放任务进入任务广场。'],
+ ['人机协作','AI 调用 Skill 或 SOP，Builder 负责构建，Seller 负责沟通协调。'],
+ ['验收与沉淀','交付后由人验收，可复用的方法进入组织知识。']
 ];
-let orgSelection='1-0';
-function organizationMap(){
- const [stageIndex,nodeIndex]=orgSelection.split('-').map(Number);
- const [activeTitle,,,activeDetail]=organizationStages[stageIndex].nodes[nodeIndex];
- return '<div class="org-map">'+organizationStages.map((stage,index)=>
- '<section class="org-stage"><h3>'+stage.title+'</h3><div class="org-nodes '+(stage.nodes.length>2?'two-col':'')+'">'+
- stage.nodes.map(([title,count,color],node)=>{
-  const key=index+'-'+node;
-  const icon=count?'<span class="org-people org-'+color+'" aria-hidden="true">'+Array.from({length:count},()=>'<i class="org-person"></i>').join('')+'</span>':'<span class="org-ai-mark" aria-hidden="true">AI</span>';
-  return '<button type="button" class="org-node" data-org="'+key+'" aria-pressed="'+(orgSelection===key)+'" onclick="selectOrgNode(this)">'+icon+'<span>'+title+'</span></button>';
- }).join('')+'</div></section>').join('')+'</div>'+
- '<p class="org-detail" aria-live="polite"><strong>'+activeTitle+'</strong>'+activeDetail+'</p>';
-}
-function selectOrgNode(button){
- orgSelection=button.dataset.org;
- const map=el('organizationMap');
- map.innerHTML=organizationMap();
- map.querySelector('[data-org="'+orgSelection+'"]').focus();
-}
 function setOverviewMode(mode){overviewMode=mode;render()}
 function overview(){
  const sample=overviewMode==='sample';
@@ -283,7 +236,7 @@ function overview(){
  }));
  const scale=Math.max(1,...totals);
  return '<section class="hero overview-hero"><div class="row between"><div><h1>公关部智能组织总览</h1><p class="muted">从任务流转到能力复用，查看人和 AI 如何协作。</p></div>'+btn('进入 AI 工作台',"go('home')",'primary')+'</div></section>'+
- '<section class="card"><h2>公关部如何围绕任务协作</h2><div id="organizationMap">'+organizationMap()+'</div><small>小人表示协作角色和团队，数量为示意。</small></section>'+
+ '<section class="card"><h2>任务如何在组织中流转</h2><div class="overview-flow">'+organizationFlow.map(([title,detail])=>'<article><h3>'+title+'</h3><p>'+detail+'</p></article>').join('')+'</div></section>'+
  '<div class="row between overview-controls"><div class="row" aria-label="数据来源">'+btn('演示数据',"setOverviewMode('sample')",sample?'primary':'')+btn('本浏览器记录',"setOverviewMode('local')",sample?'':'primary')+'</div><small>北京时间 · 含当天</small></div>'+
  '<p class="muted overview-note">'+(sample?'以下为模拟数据，用于展示看板。':'仅统计本浏览器中至少调用过一次 Skill 的 AI 任务。')+'</p>'+
  '<div class="overview-metrics"><article class="card"><span>近 7 天日均处理任务</span><strong class="metric-number">'+current.toFixed(1)+'</strong><small>个任务 / 天</small></article>'+
